@@ -49,7 +49,7 @@ def index():
         <div class="card">
           <h2>Danh sach User (Table: user(id, name))</h2>
           <form method="POST" action="/add">
-            <input type="text" name="name" placeholder="Nhap ten user moi..." required>
+            <input type="text" name="name" placeholder="Nhap ten user moi...ca2" required>
             <button type="submit">Them User</button>
           </form>
           <table>
