@@ -7,3 +7,5 @@ INSERT INTO user (name) VALUES
 ('Nguyen Van A'),
 ('Tran Thi B'),
 ('Le Van C');
+
+delete user ('Tran Thi B')
