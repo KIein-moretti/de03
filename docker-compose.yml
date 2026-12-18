@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: de03-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: "de03db"
+    ports:
+      - "3308:3306"
+    volumes:
+      - de03_mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p123456"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - de03-net
+
+  web:
+    build: .
+    image: kiein/de03-user-app:latest
+    container_name: de03-web
+    ports:
+      - "5004:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: "123456"
+      DB_NAME: de03db
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - de03-net
+
+volumes:
+  de03_mysql_data:
+
+networks:
+  de03-net:
+    driver: bridge
